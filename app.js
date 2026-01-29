@@ -104,9 +104,9 @@ app.use((req,res,next)=>{
 //     res.send(registereduser);
 // })
 
-// app.get("/",wrapAsync((req,res)=>{
-//     res.send("hii i m root");
-// }))
+app.get("/",wrapAsync((req,res)=>{
+    res.send("hii i m root");
+}))
 
 
 
