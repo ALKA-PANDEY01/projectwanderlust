@@ -1,0 +1,187 @@
+<style>
+  #filters{
+    display:flex;
+    flex-wrap:none;
+    align-items:center;
+  }
+  .filters{
+    text-align:center;
+    margin-right:2rem;
+    margin-top:2rem;
+    opacity:0.6;
+  }
+  .filters:hover{
+    opacity:1;
+    cursor:pointer;
+  }
+  .filters p{
+    font-size:0.8rem;
+  }
+  .filter-container{
+    position: sticky;
+    top:4.9rem;
+    z-index:100;
+}
+.tax-info{
+  display:none;
+}
+.tax-switch{
+  border:1px solid black;
+  border-radius: 1rem;
+  height:3.5rem;
+  padding:0.4rem;
+  margin-left: 5rem;
+  display: flex;
+  align-items: center;
+}
+.navbar{
+    display: flex;
+    justify-content: center;
+}
+.navbar a{
+    text-decoration: none;
+    color:black
+}
+</style>
+<html>
+<body>
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top filter-container">
+      <div id="filters">
+  <div class="container-fluid">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+      
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <a href="/listings?filter=trending">
+          <li class="nav-item">
+          <div class="filters">
+        <div><i class="fa-solid fa-fire"></i></div>
+        <p>Trending</p>
+      </div>
+        </li>
+        </a>
+        <a href="/listings?filter=rooms">
+          <li class="nav-item">
+          <div class="filters">
+        <div><i class="fa-solid fa-bed"></i></div>
+        <p>Rooms</p>
+        </div>
+        </li>
+        </a>
+        <a href="/listings?filter=ironiccity">
+          <li class="nav-item">
+          <div class="filters">
+        <div><i class="fa-solid fa-mountain-city"></i></div>
+        <p>Iconic city</p>
+      </div>
+        </li>
+        </a>
+        <a href="/listings?filter=mountains">
+          <li class="nav-item">
+          <div class="filters">
+        <div><i class="fa-solid fa-mountain"></i></div>
+        <p>Mountains</p>
+      </div>
+        </li>
+        </a>
+        <a href="/listings?filter=castles">
+          <li class="nav-item">
+          <div class="filters">
+        <div><i class="fa-brands fa-fort-awesome"></i></div>
+        <p>Castles</p>
+      </div>
+        </li>
+        </a>
+        <a href="/listings?filter=pool">
+          <li class="nav-item">
+          <div class="filters">
+        <div><i class="fa-solid fa-person-swimming"></i></div>
+        <p>Amazing pool</p>
+      </div>
+        </li>
+        </a>
+        <a href="/listings?filter=campside">
+           <li class="nav-item">
+          <div class="filters">
+        <div><i class="fa-solid fa-campground"></i></div>
+        <p>Campside</p>
+      </div>
+        </li>
+        </a>
+       <a href="/listings?filter=farms">
+        <li class="nav-item">
+          <div class="filters">
+        <div><i class="fa-brands fa-wpforms"></i></div>
+        <p>Farms</p>
+      </div>
+        </li>
+       </a>
+      <a href="/listings?filter=arctic">
+         <li class="nav-item">
+          <div class="filters">
+        <div><i class="fa-solid fa-snowflake"></i></div>
+        <p>Arctic</p>
+      </div>
+        </li>
+      </a>
+      <a href="/listings?filter=boat">
+        <li class="nav-item">
+          <div class="filters">
+        <div><i class="fa-solid fa-ship"></i></div>
+        <p>Boat</p>
+      </div>
+        </li>
+       </a>
+      <a href="/listings?filter=beachside">
+        <li class="nav-item">
+          <div class="filters">
+        <div><i class="fa-solid fa-umbrella-beach"></i></div>
+        <p>Beachside</p>
+      </div>
+        </li>
+      </a> 
+       <a href="/listings?filter=tentside">
+        <li class="nav-item">
+          <div class="filters">
+        <div><i class="fa-solid fa-tent"></i></div>
+        <p>Tentside</p>
+      </div>
+        </li>
+       </a> 
+       <a href="/listings?filter=golfside">
+        <li class="nav-item">
+          <div class="filters">
+        <div><i class="fa-solid fa-golf-ball-tee"></i></div>
+        <p>Golfside</p>
+      </div>
+        </li>
+       </a> 
+        
+      </ul>
+      <div class="tax-switch">
+        <div class="form-check form-switch form-check-reverse">
+  <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+  <label class="form-check-label" for="switchCheckDefault">Display total after taxes</label>
+</div>
+      </div>
+  </div>
+  </div>
+      </div>
+</nav>
+</body>
+</html>
+<script>
+  let taxswitch=document.getElementById("switchCheckDefault");
+  taxswitch.addEventListener("click",()=>{
+    let taxinfo=document.getElementsByClassName("tax-info");
+    for(info of taxinfo){
+      if(info.style.display!=="inline"){
+        info.style.display="inline";
+      }else{
+        info.style.display="none";
+      }
+    }
+  })
+</script>

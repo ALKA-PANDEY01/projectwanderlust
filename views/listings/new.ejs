@@ -1,0 +1,83 @@
+
+<% layout("layouts/boilerplate.ejs") %>
+
+    <div class="row mt-3">
+        <div class="col-8 offset-2">
+            <br><br>
+    <h2>Create new listing</h2>
+    <form method="POST" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data" >
+        <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input name="listing[title]" placeholder="ADD catchy title" class="form-control" type="text" required>
+        <div class="valid-feedback">
+      Looks good!
+    </div>
+        </div>
+       
+        <div class="mb-3">
+        <label for="descritption" class="form-label" >Description</label>
+        <textarea name="listing[description]"  type="text" class="form-control" required></textarea>
+        <div class="invalid-feedback">Please enter description</div>
+        </div>
+        
+        <!-- <div class="mb-3">
+            <label for="image" class="form-label">Image url</label>
+        <input name="listing[image][url]" placeholder="put image url/link" type="text" class="form-control">
+        </div> -->
+
+        <div class="mb-3">
+            <label for="image" class="form-label">Upload Image</label>
+        <input name="listing[image][url]" placeholder="put image url link" type="file" class="form-control" required>
+        </div>
+        
+
+        <div class="row">
+        <div class="mb-3 col-md-4">
+        <label for="price" class="form-label">Price</label>
+        <input name="listing[price]" placeholder="1200" class="form-control" required>
+        <div class="invalid-feedback">Please enter a valid price</div>
+        </div>
+       
+        
+        <div class="mb-3 col-md-8">
+        <label for="country" class="form-label">Country</label>
+        <input name="listing[country]" placeholder="India" type="text" class="form-control" required>
+        <div class="invalid-feedback">Please enter country</div>
+        </div>
+         
+        </div>
+
+
+        <div class="mb-3">
+        <label for="location" class="form-label">Location</label>
+        <input name="listing[location]" placeholder="Jaipur" type="text"class="form-control" required >
+        <div class="invalid-feedback">Please enter location</div>
+        </div>
+
+        <div class="row">
+        <div class="mb-3 col-md-4">
+            <select class="form-select form-label" aria-label="Default select example"name="listing[filters]" class="form-control" type="text">
+  <option selected>Select filters</option>
+  <option value="trending">Trending</option>
+  <option value="rooms">Rooms</option>
+  <option value="ironiccity">Ironic city</option>
+  <option value="mountains">Mountains</option>
+  <option value="castles">Castles</option>
+  <option value="pool">Swimming pool</option>
+  <option value="campside">Campside</option>
+  <option value="farms">Farms</option>
+  <option value="arctic">Arctic</option>
+  <option value="boat">Boat</option>
+  <option value="beachside">Beachside</option>
+  <option value="tentside">Tentside</option>
+  <option value="golfside">Golfside</option>
+</select>
+        </div>
+        </div>
+        <br><br>
+        <button class="btn btn-dark add-btn">Add</button>
+        <br><br>
+    </form>
+        </div>
+    </div>
+
