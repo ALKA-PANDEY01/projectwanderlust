@@ -105,12 +105,12 @@ app.use((req,res,next)=>{
 //     res.send(registereduser);
 // })
 
-app.get("/",wrapAsync((req,res)=>{
-    res.send("hii i m root");
-}))
+// app.get("/",wrapAsync((req,res)=>{
+//     res.send("hii i m root");
+// }))
 
 
-
+app.use("/",usersRoute);
 // index route for listings
 app.use("/listings",listingsRoute);
 
@@ -120,7 +120,7 @@ app.use("/listings",listingsRoute);
 app.use("/listings/:id/reviews",reviewsRoute);
 
 // signup route
-app.use("/",usersRoute)
+
 
 // Error handling
 app.all("/*splat",(req,res,next)=>{
