@@ -31,6 +31,9 @@ app.engine("ejs",ejsMate);
 app.use(methodOverride("_method"));
 app.use(express.urlencoded({extended:true}));
 
+app.listen(8080,()=>{
+    console.log("working");
+})
 
 const dburl=process.env.ATLASDB_URL;
 
@@ -46,9 +49,7 @@ async function main() {
 }
 
 
-app.listen(8080,()=>{
-    console.log("working");
-})
+
 
 
 
