@@ -47,12 +47,6 @@ async function main() {
   await mongoose.connect(dburl);
 
 }
-
-
-
-
-
-
 const store=MongoStore.create({
     mongoUrl:dburl,
     crypto:{
